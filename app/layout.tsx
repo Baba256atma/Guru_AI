@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import "./globals.css";
+import MenuBar from "../components/MenuBar";
 
 export const metadata: Metadata = {
   title: "Chakra Visualization",
@@ -9,11 +11,12 @@ export const metadata: Metadata = {
 export default function RootLayout({
   children,
 }: Readonly<{
-  children: React.ReactNode;
+  children: ReactNode;
 }>) {
   return (
     <html lang="en">
       <body className="antialiased bg-[var(--background)] text-[var(--foreground)]">
+        <MenuBar />
         {children}
       </body>
     </html>
